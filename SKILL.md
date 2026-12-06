@@ -10,7 +10,7 @@ agent_created: true
 
 ## 何时使用本技能
 
-当用户提出以下需求时，打开拼图页面 `assets/collage.html` 给用户：
+当用户提出以下需求时，打开拼图页面 `collage.html` 给用户：
 
 - 把多张照片拼成一张（固定模板 / 自定义行×列 / 九宫格）
 - 调整格子间隙、外边框、圆角、背景色
@@ -23,7 +23,7 @@ agent_created: true
 
 ## 操作指引
 
-1. 用 `present_files` 打开 `assets/collage.html`（绝对路径），让用户在预览面板里直接操作。
+1. 用 `present_files` 打开 `collage.html`（绝对路径），让用户在预览面板里直接操作。
    - 预览面板是受限沙箱：剪贴板、自动下载、右键菜单、真机手势测不了；要验证这些请用本地浏览器或在线链接。
    - 在线体验（手机可直接「在浏览器中打开」）：`https://photo-collage-studio-00962.app.workbuddy.host/?sharecode=L5BUPR6CYG`
 2. 按页面从上到下的 4 组侧栏向用户说明：
@@ -46,14 +46,18 @@ agent_created: true
 
 ## 文件清单
 
-- `assets/collage.html` —— 拼图工作台主页面（单文件，含全部 CSS/JS/字体）
+本仓库内所有文件都在根目录：
+
+- `collage.html` —— 拼图工作台主页面（单文件，含全部 CSS/JS/字体）
 - `测试清单.md` —— 本地浏览器 / 手机 / 隐私保护的验收清单
-- `scripts/package_skill.py` —— 打包校验脚本（发布到 GitHub 前运行）
+- `package_skill.py` —— 打包校验脚本
 - `README.md` —— GitHub 仓库首页说明
 - `LICENSE` —— 默认 MIT 许可证
+
+> 开发机上的源码目录用 `assets/collage.html` 和 `scripts/package_skill.py` 的子目录结构，发布到 GitHub 时平铺到了根目录，两者内容完全相同。
 
 ## 发布
 
 1. 本地改完 `assets/collage.html` 后，先同步覆盖 `photo-collage-web/index.html` 再重新发布，线上才会更新。
 2. 运行 `python scripts/package_skill.py`，脚本会校验并在工作区 `photo-collage-release/` 生成可上传的 zip。
-3. 把本目录内容提交到 GitHub；在线链接见上文。
+3. 把 zip 内的文件平铺提交到 GitHub 仓库根目录；在线链接见上文。

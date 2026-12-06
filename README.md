@@ -17,21 +17,23 @@
 
 ## 目录结构
 
+本仓库的文件都平铺在根目录：
+
 ```text
 photo-collage-skill/
 ├── SKILL.md                 # WorkBuddy 技能说明
 ├── README.md                # 本文件
 ├── LICENSE                  # MIT 许可证
 ├── 测试清单.md               # 验收清单（含隐私保护确认）
-├── assets/
-│   └── collage.html         # 主页面，单文件含全部 CSS/JS/字体
-└── scripts/
-    └── package_skill.py     # 发布前校验 + 打包脚本
+├── collage.html             # 主页面，单文件含全部 CSS/JS/字体
+└── package_skill.py         # 发布前校验 + 打包脚本
 ```
+
+> 开发机上的源码用 `assets/` 和 `scripts/` 子目录，发布时平铺到了根目录，内容完全相同。
 
 ## 本地使用
 
-直接用浏览器打开 `assets/collage.html` 即可，无需联网、无需安装依赖。手机使用推荐打开上面的在线链接；微信里点右上角「···」→「在浏览器中打开」。
+直接用浏览器打开 `collage.html` 即可，无需联网、无需安装依赖。手机使用推荐打开上面的在线链接；微信里点右上角「···」→「在浏览器中打开」。
 
 ## 作为 WorkBuddy Skill 使用
 
@@ -48,11 +50,13 @@ photo-collage-skill/
 
 ## 打包发布
 
+在开发机源码目录（使用 `assets/` 与 `scripts/` 子目录的那份）运行：
+
 ```bash
 python scripts/package_skill.py
 ```
 
-脚本会校验元数据、文件完整性、外链、CSP、DOM 结构和 JS 语法，并在工作区 `photo-collage-release/` 生成 `photo-collage-skill-v1.0.0.zip`。
+脚本会校验元数据、文件完整性、外链、CSP、DOM 结构和 JS 语法，并在工作区 `photo-collage-release/` 生成 `photo-collage-skill-v1.0.0.zip`。仓库里的 `package_skill.py` 是同一份脚本，平铺到了根目录。
 
 ## License
 
